@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="选一位在意的人，看看你在这段关系里如何靠近、表达和被回应。45 题，完成后立即查看六维结果。">
+  <meta property="og:title" content="这段关系里，我能做自己吗？">
+  <meta property="og:description" content="适用于伴侣、闺蜜、好友和成年亲人的关系自我探索。">
+  <title>这段关系里，我能做自己吗？</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f3fa;
+      --card: #fff;
+      --ink: #272137;
+      --muted: #655b73;
+      --violet: #543aa2;
+      --deep: #382478;
+      --line: #dfd9eb;
+      --light: #ede6ff;
+      --rose: #f9ebef;
+      --rose-ink: #752b4a;
+      font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 54rem; margin: 0 auto; padding: 0 1rem 4rem; }
+    h1, h2, h3, p { margin: 0; }
+    p { line-height: 1.8; }
+    h1 { font-size: clamp(2rem, 7.1vw, 3.5rem); line-height: 1.22; letter-spacing: -.045em; }
+    h2 { font-size: clamp(1.5rem, 5vw, 2rem); line-height: 1.3; }
+    h3 { font-size: 1.12rem; }
+    a { color: var(--deep); text-underline-offset: .2em; }
+    button, select { font: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid #8063db; outline-offset: 3px; }
+    .masthead { padding: 1.5rem 0 1rem; font-size: .95rem; font-weight: 700; color: var(--deep); }
+    .masthead span { display: inline-block; width: .75rem; height: .75rem; background: #7858cb; border-radius: 50%; margin-right: .55rem; }
+    .hero { overflow: hidden; position: relative; isolation: isolate; background: #e8defa; padding: clamp(1.5rem, 6vw, 3.25rem); border-radius: 1.65rem; }
+    .hero::before, .hero::after { content: ""; position: absolute; z-index: -1; border: 1px solid #ad95d5; border-radius: 50%; width: 14rem; height: 14rem; top: -8rem; right: -6rem; }
+    .hero::after { width: 19rem; height: 19rem; top: -10.5rem; right: -9rem; }
+    .hero p { max-width: 33rem; margin-top: 1rem; color: #4d3b66; }
+    .panel, .question, .report-card { background: var(--card); border: 1px solid var(--line); border-radius: 1.15rem; }
+    .panel { padding: clamp(1.15rem, 4vw, 1.65rem); margin-top: 1rem; }
+    .panel p + p, .report-card p + p { margin-top: .65rem; }
+    .panel h2, .report-card h3 { margin-bottom: .65rem; }
+    .muted { color: var(--muted); }
+    .detail { font-size: .875rem; }
+    label[for="relationship"] { display: block; margin: 1rem 0 .4rem; font-weight: 700; }
+    select { width: 100%; max-width: 25rem; border: 1px solid #b9afcc; border-radius: .65rem; padding: .7rem 2.1rem .7rem .8rem; background: #fff; color: var(--ink); appearance: none; }
+    .select-wrap { width: fit-content; max-width: 100%; position: relative; }
+    .select-wrap::after { content: ""; position: absolute; width: .55rem; height: .55rem; right: .9rem; top: 44%; border: solid var(--muted); border-width: 0 2px 2px 0; transform: translateY(-45%) rotate(45deg); pointer-events: none; }
+    .actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1rem; }
+    .button { border-radius: .65rem; border: 1px solid transparent; padding: .7rem 1.05rem; min-height: 2.8rem; font-weight: 700; }
+    .primary { background: var(--violet); color: white; }
+    .primary:hover { background: var(--deep); }
+    .secondary { background: #fff; color: var(--deep); border-color: var(--line); }
+    .secondary:hover { background: var(--light); }
+    .meter { width: 100%; height: .5rem; border: 0; background: var(--line); border-radius: 1rem; overflow: hidden; display: block; margin: .55rem 0 1.15rem; }
+    .meter::-webkit-progress-bar { background: var(--line); }
+    .meter::-webkit-progress-value { background: var(--violet); }
+    .meter::-moz-progress-bar { background: var(--violet); }
+    .quiz-header p { margin-top: .4rem; }
+    .scale-key { background: var(--light); padding: .75rem .9rem; border-radius: .75rem; }
+    .question { margin: .85rem 0 0; padding: 0; min-width: 0; }
+    .question legend { float: left; width: 100%; padding: .9rem .95rem .55rem; font-weight: 700; line-height: 1.55; }
+    .question-number { margin-right: .38rem; color: var(--violet); font-variant-numeric: tabular-nums; }
+    .choices { clear: both; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .28rem; padding: 0 .9rem .75rem; }
+    .choices.safety { display: flex; flex-wrap: wrap; }
+    .choice { position: relative; cursor: pointer; }
+    .choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .choice span { display: grid; place-items: center; min-height: 2.75rem; border-radius: .55rem; border: 1px solid var(--line); background: #fbfaff; font-weight: 700; }
+    .choice input:checked + span { color: #fff; background: var(--violet); border-color: var(--violet); }
+    .choice input:focus-visible + span { outline: 3px solid #8063db; outline-offset: 2px; }
+    .skip { grid-column: 1 / -1; justify-self: end; }
+    .skip span, .choices.safety .choice span { padding-inline: .65rem; font-size: .9rem; }
+    .error { color: #93284e; margin-top: .6rem; font-weight: 700; }
+    .notice { border-color: #edc9d7; background: var(--rose); color: var(--rose-ink); }
+    .report-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: .8rem; margin-top: .9rem; }
+    .report-card { padding: 1.1rem; }
+    .score { color: var(--deep); font-weight: 700; }
+    .sample { background: var(--light); border-color: #d9c9fa; }
+    .source { margin-top: 1.25rem; }
+    .source a { display: inline-block; margin: .2rem .75rem .2rem 0; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="masthead"><span aria-hidden="true"></span>亲密关系自我探索</div>
+    <section id="landing" aria-labelledby="title">
+      <div class="hero">
+        <h1 id="title" tabindex="-1">这段关系里，<br>我能做自己吗？</h1>
+        <p>有些话，你为什么只在这个人面前说不出口？有时你想问一句「我们还好吗」，打了字又删掉。有时明明不愿意，嘴上已经答应了。</p>
+        <p>选一位你在意的人，看看你什么时候想靠近、什么时候想退开，以及哪些需要还没能说出口。</p>
+      </div>
+      <form class="panel" id="start-form">
+        <h2>先选一个人</h2>
+        <p>想起一位过去三个月里与你有过实际互动的成年人。整份问卷都围绕这个人，按照这段时间里比较有代表性的体验作答。</p>
+        <label for="relationship">你想回看哪段关系？</label>
+        <div class="select-wrap">
+          <select id="relationship" required>
+            <option value="">选择关系类型</option>
+            <option>伴侣</option><option>闺蜜或好友</option><option>朋友</option><option>父母</option>
+            <option>成年子女</option><option>其他成年亲人</option><option>其他重要的人</option>
+          </select>
+        </div>
+        <div class="actions"><button class="button primary" type="submit">开始作答</button></div>
+        <p class="detail muted source">45 题 · 可跳过 · 答完即看结果<br>无需姓名或账号，答案仅在当前网页中计算。</p>
+      </form>
+    </section>
+    <section id="quiz" hidden aria-labelledby="quiz-title">
+      <div class="quiz-header">
+        <p class="detail muted" id="position"></p>
+        <progress class="meter" id="progress" max="45" value="0" aria-label="答题进度"></progress>
+        <h2 id="quiz-title" tabindex="-1"></h2>
+        <p id="quiz-context" class="muted"></p>
+        <p id="quiz-key" class="scale-key detail"></p>
+      </div>
+      <form id="quiz-form" novalidate>
+        <div id="questions"></div>
+        <p id="error" class="error" role="alert" hidden></p>
+        <div class="actions">
+          <button id="previous" class="button secondary" type="button">上一页</button>
+          <button id="next" class="button primary" type="submit">下一页</button>
+        </div>
+      </form>
+    </section>
+    <section id="report" hidden aria-labelledby="report-title">
+      <div class="hero">
+        <h2 id="report-title" tabindex="-1">你在这段关系里的感受</h2>
+        <p id="report-context"></p>
+      </div>
+      <div id="report-content"></div>
+      <div class="actions">
+        <button id="restart" class="button primary" type="button">换一段关系再做</button>
+        <button id="review" class="button secondary" type="button">返回修改答案</button>
+      </div>
+    </section>
+    <footer class="source detail muted">
+      <p>参考 ECR 成人依恋理论与 ECR-RS 的关系情境设计。问卷为自我觉察开发，非临床评估。</p>
+      <a href="https://labs.psychology.illinois.edu/~rcfraley/measures/brennan.html" target="_blank" rel="noreferrer">ECR 原版题项</a>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/21443364/" target="_blank" rel="noreferrer">ECR-RS 研究</a>
+      <a href="https://doi.org/10.1037/0022-3514.74.5.1238" target="_blank" rel="noreferrer">亲密互动研究</a>
+    </footer>
+  </main>
+  <script>
+    "use strict";
+
+    const questions = [
+      "即使这件事对我很重要，我也很难向对方说出真实感受。",
+      "对方想多了解一点我的内心时，我会觉得不自在。",
+      "我需要安慰时，能自在地开口找对方。",
+      "和对方聊到脆弱的感受时，我常想把话题岔开。",
+      "即使我也想和对方更亲近，真的靠近时我还是会下意识退开。",
+      "即使对方愿意帮忙，我也很难放心接受这份帮助。",
+      "和对方分享我心里在意的事，我觉得自在。",
+      "我很难让对方看到我也有需要支持的时候。",
+      "对方的语气比平时冷淡一点，我就容易担心我们的关系变了。",
+      "联系比平时少时，我容易担心自己对对方没那么重要了。",
+      "我常需要对方再次表示在乎我，心里才踏实。",
+      "就算对方最近忙自己的事，我也能相信自己对对方依然重要。",
+      "我常担心自己比对方更在意这段关系。",
+      "即使相处还算平顺，我也会担心有一天我们会疏远。",
+      "有了小误会，我容易想到对方以后可能不想再跟我来往。",
+      "我们没见面或没联系的时候，我心里仍然相信这段关系是稳定的。",
+      "我想让对方陪一陪我时，能直接说出来。",
+      "对方有个请求，而我其实不愿意答应时，我能把真实想法说出来。",
+      "对方的某句话让我难受时，我能指出是哪句话。",
+      "我想让对方听我说一会儿时，能说清楚自己现在想要什么样的支持。",
+      "我感觉自己被误解时，能把自己的意思再说一遍。",
+      "我需要暂停一次谈话时，能说出我想先缓一缓。",
+      "我说起烦心事时，对方愿意听我把话说完。",
+      "对方没听懂我的意思时，会问我想表达什么。",
+      "即使对方和我看法不同，也会认真对待我的感受。",
+      "我开口寻求支持时，能感到对方在认真考虑我的需要。",
+      "对方当下帮不了我时，也会把能做到什么说清楚。",
+      "我跟对方分享好消息时，能感到对方愿意和我一起高兴。",
+      "我拒绝一个请求后，对方愿意接受我的决定。",
+      "我可以按自己的安排使用空闲时间。",
+      "对于我想保留的私人信息，对方愿意尊重。",
+      "我跟其他朋友或家人来往时，能感到对方尊重我的选择。",
+      "即使对方有不同意见，我也可以自己决定与我有关的事。",
+      "我改变主意时，仍然能感到对方尊重我。",
+      "有了不愉快之后，我们能再找时间谈谈发生了什么。",
+      "如果谈到一半需要歇一会儿，我们后来能把话接上。",
+      "谈起分歧时，我们能具体说清楚是哪件事让彼此不舒服。",
+      "对方意识到自己的做法伤到我时，愿意承认这件事。",
+      "当我发现自己的做法伤到对方时，我能承认自己做了什么。",
+      "如果我们谈好下次试试一种做法，之后能看到有人实际去做。",
+      "当我拒绝或表达不同意见时，对方曾威胁要伤害我或我在意的人。",
+      "对方曾反复用羞辱性的话贬低我。",
+      "在我没有同意的情况下，对方曾要求查看我的设备或持续掌握我的位置，并在我拒绝后继续施压。",
+      "对方曾试图阻止我和能给我支持的朋友或家人来往。",
+      "对方曾对我动手、强行拦住我离开，或强迫我接受不愿意的身体接触。"
+    ];
+
+    const dimensions = [
+      {
+        key: "avoidance", from: 1, to: 8, minimum: 6, reverse: [3, 7],
+        name: "靠近时的防备",
+        low: "你较少感到需要把自己收起来，倾诉或接受帮助可能比较自然。",
+        high: "即使想亲近，你也可能在真正开口或接受帮助的那一刻退开。",
+        step: "从一件低压力的事开始，只分享一小部分感受。留意对方怎样回应，以及你希望听到什么。"
+      }, {
+        key: "anxiety", from: 9, to: 16, minimum: 6, reverse: [12, 16],
+        name: "担心关系变远",
+        low: "联系频率或相处节奏变化时，你通常仍能感到这段关系有一定的稳定性。",
+        high: "联系变少或语气变冷时，你容易开始担心自己在对方心里是否还重要。",
+        step: "回想一次不安，分别记下「发生了什么」「我想到什么」「我想确认什么」。"
+      }, {
+        key: "expression", from: 17, to: 22, minimum: 5, reverse: [],
+        name: "说出自己的需要",
+        low: "你可能知道自己想要什么，但常在开口前先答应下来，或等对方发现你的感受。",
+        high: "你通常能把需要、不舒服和拒绝说出来，这给对方理解你的想法提供了机会。",
+        step: "想一句具体、可回应的话。例如「我今天想有人听我说十分钟，你现在方便吗？」"
+      }, {
+        key: "response", from: 23, to: 28, minimum: 5, reverse: [],
+        name: "感受到的回应",
+        low: "开口之后，你仍然常觉得没被理解，或者你的感受没有得到认真对待。",
+        high: "你常感到对方愿意听你说，也会认真对待你的感受。",
+        step: "回想最近一次求助，写下你希望得到什么、对方实际怎样回应，以及还有谁能给你类似的支持。"
+      }, {
+        key: "boundaries", from: 29, to: 34, minimum: 5, reverse: [],
+        name: "边界与空间",
+        low: "拒绝、保留隐私或自己做决定，有时会让你感到有压力。",
+        high: "你通常能感到自己的选择被尊重，包括拒绝、保留隐私或安排自己的时间。",
+        step: "回想一次拒绝。你说了什么，对方做了什么？如果担心再次拒绝的后果，可以先和可信任的人聊。"
+      }, {
+        key: "repair", from: 35, to: 40, minimum: 5, reverse: [],
+        name: "分歧后的修复",
+        low: "你们也许恢复了日常联络，但有些分歧还是很难谈清楚，或谈完之后少有实际变化。",
+        high: "你们有过把分歧重新谈开、理解彼此感受并尝试调整做法的经验。",
+        step: "在双方愿意谈时，只选一件具体的事，商量一个能观察到的动作。例如「如果先暂停，就说好什么时候再谈」。"
+      }
+    ];
+
+    const safetyTopics = [
+      "拒绝或表达不同意见时受到威胁",
+      "反复被羞辱或贬低",
+      "在查看设备或掌握位置方面被施压",
+      "与朋友或家人的来往受到限制",
+      "遭遇动手、被强行阻拦或不愿意的身体接触"
+    ];
+    const safetyHelp = "https://womenshealth.gov/relationships-and-safety/get-help/how-help-friend";
+    const scale = ["非常不同意", "不同意", "有点不同意", "既不同意也不反对", "有点同意", "同意", "非常同意"];
+    const mainOptions = scale.map((label, index) => ({ value: index + 1, label, display: index + 1 }));
+    mainOptions.push({ value: "skip", label: "跳过", display: "跳过" });
+    const safetyOptions = [
+      { value: "yes", label: "有过" }, { value: "no", label: "没有" },
+      { value: "unsure", label: "不确定" }, { value: "skip", label: "跳过" }
+    ];
+
+    const pageSize = 5;
+    const mainQuestionCount = 40;
+    const safetyPage = mainQuestionCount / pageSize;
+    const answers = Array(questions.length).fill(null);
+    let currentPage = 0;
+    let relationshipType = "";
+
+    function scoreDimension(dimension, responses) {
+      const scores = [];
+      for (let number = dimension.from; number <= dimension.to; number++) {
+        const value = responses[number - 1];
+        if (Number.isInteger(value) && value >= 1 && value <= 7) {
+          scores.push(dimension.reverse.includes(number) ? 8 - value : value);
+        }
+      }
+      if (scores.length < dimension.minimum) return null;
+      return scores.reduce((total, value) => total + value, 0) / scores.length;
+    }
+
+    function scoreBand(score) {
+      if (score <= 3) return "low";
+      if (score >= 5) return "high";
+      return "middle";
+    }
+
+    function getSafetyTopics(responses, status) {
+      return safetyTopics.filter((_, index) => responses[mainQuestionCount + index] === status);
+    }
+
+    const get = id => document.getElementById(id);
+    const screens = ["landing", "quiz", "report"];
+    const numberFormat = new Intl.NumberFormat("zh-CN", {
+      minimumFractionDigits: 1, maximumFractionDigits: 1
+    });
+
+    function element(tag, text, className) {
+      const node = document.createElement(tag);
+      if (text) node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+
+    function showScreen(screen, heading) {
+      screens.forEach(id => { get(id).hidden = id !== screen; });
+      get(heading).focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
+
+    function updateProgress() {
+      get("progress").value = answers.filter(answer => answer !== null).length;
+    }
+
+    function makeQuestion(index, options, safety) {
+      const number = index + 1;
+      const field = element("fieldset", "", "question");
+      const legend = element("legend");
+      legend.append(element("span", number + ".", "question-number"), questions[index]);
+      field.append(legend);
+      const choices = element("div", "", safety ? "choices safety" : "choices");
+
+      options.forEach(option => {
+        const label = element("label", "", option.value === "skip" && !safety ? "choice skip" : "choice");
+        const input = element("input");
+        input.type = "radio";
+        input.name = "q" + number;
+        input.value = option.value;
+        input.checked = answers[index] === option.value;
+        input.setAttribute("aria-label", typeof option.value === "number" ? option.value + " " + option.label : option.label);
+        input.addEventListener("change", () => {
+          answers[index] = option.value;
+          get("error").hidden = true;
+          updateProgress();
+        });
+        label.append(input, element("span", String(option.display ?? option.label)));
+        choices.append(label);
+      });
+      field.append(choices);
+      return field;
+    }
+
+    function renderQuiz() {
+      const safety = currentPage === safetyPage;
+      const from = currentPage * pageSize;
+      const to = Math.min(from + pageSize, questions.length);
+      const options = safety ? safetyOptions : mainOptions;
+      get("position").textContent = "第 " + (from + 1) + "–" + to + " 题，共 " + questions.length + " 题";
+      get("quiz-title").textContent = safety ? "过去三个月里发生过的事" : "回想你们平时的相处";
+      get("quiz-context").textContent = "这次回看的是「" + relationshipType + "」关系。";
+      get("quiz-key").textContent = safety
+        ? "这部分涉及威胁、控制或身体边界，可以跳过任何一题，也可以跳过整组。"
+        : scale.map((label, index) => (index + 1) + " " + label).join(" · ") + "。没遇过、想不起来或不想回答，可以选「跳过」。";
+      get("questions").replaceChildren(...questions.slice(from, to).map((_, index) => makeQuestion(from + index, options, safety)));
+      get("error").hidden = true;
+      get("previous").hidden = currentPage === 0;
+      get("next").textContent = safety ? "查看结果" : "下一页";
+      updateProgress();
+      showScreen("quiz", "quiz-title");
+    }
+
+    function appendSafetyPanel(content, reported, unsure) {
+      if (!reported.length && !unsure.length) return;
+      const panel = element("section", "", "panel notice");
+      if (reported.length) {
+        panel.append(
+          element("h2", "先照顾自己的安全和空间"),
+          element("p", "你提到过" + reported.join("、") + "。"),
+          element("p", "如果你担心自己的安全，可以先找一位自己信任、能安全联系的人，或者了解当地的反暴力支持服务。如果危险正在发生，优先去能安全到达的地方，并联系当地紧急服务。")
+        );
+      }
+      if (unsure.length) {
+        const details = element("details");
+        details.append(element("summary", "看看不确定的经历"));
+        unsure.forEach(topic => {
+          const index = safetyTopics.indexOf(topic);
+          details.append(element("p", questions[mainQuestionCount + index]));
+        });
+        panel.append(details);
+      }
+      const link = element("a", "查看寻求支持的指引（英文）");
+      link.href = safetyHelp;
+      link.target = "_blank";
+      link.rel = "noreferrer";
+      panel.append(link);
+      content.append(panel);
+    }
+
+    function cardForDimension(dimension) {
+      const card = element("article", "", "report-card");
+      card.append(element("h3", dimension.name));
+      if (dimension.score === null) {
+        card.append(element("p", "这部分暂时没有足够信息。", "muted"));
+        return card;
+      }
+      const band = scoreBand(dimension.score);
+      const caption = { low: "整体不太符合", middle: "介于两端", high: "整体比较符合" };
+      const description = dimension[band] ?? "可以想一想，哪些场景让你觉得符合，哪些让你有不同感受。";
+      card.append(
+        element("p", numberFormat.format(dimension.score) + " / 7 · " + caption[band], "score"),
+        element("p", description)
+      );
+      return card;
+    }
+
+    function renderReport() {
+      const reported = getSafetyTopics(answers, "yes");
+      const unsure = getSafetyTopics(answers, "unsure");
+      const scored = dimensions.map(dimension => ({ ...dimension, score: scoreDimension(dimension, answers) }));
+      const content = get("report-content");
+      content.replaceChildren();
+      get("report-context").textContent = "你选择了「" + relationshipType + "」。以下是你对过去三个月相处的回看。";
+      appendSafetyPanel(content, reported, unsure);
+
+      const available = scored.filter(dimension => dimension.score !== null);
+      const strengths = available.filter(dimension => {
+        return dimension.from <= 16 ? scoreBand(dimension.score) === "low" : scoreBand(dimension.score) === "high";
+      });
+      const strength = strengths.find(dimension => dimension.from > 16) ?? strengths[0];
+      if (strength) {
+        const band = scoreBand(strength.score);
+        const panel = element("section", "", "panel");
+        panel.append(element("h2", "你已经体验到的支持"), element("p", strength[band]));
+        content.append(panel);
+      }
+
+      const scores = element("div", "", "report-grid");
+      scores.append(...scored.map(cardForDimension));
+      content.append(scores);
+
+      if (!reported.length && !unsure.length && available.length) {
+        const explore = available.filter(dimension => {
+          return dimension.from <= 16 ? scoreBand(dimension.score) === "high" : scoreBand(dimension.score) === "low";
+        });
+        const focus = explore.find(dimension => dimension.key === "response" || dimension.key === "boundaries")
+          ?? explore[0] ?? available.find(dimension => scoreBand(dimension.score) === "middle");
+        const panel = element("section", "", "panel sample");
+        panel.append(element("h2", "接下来可以看一件小事"));
+        panel.append(element("p", focus
+          ? focus.step
+          : "想想过去三个月有没有一次相处让你觉得既亲近又自在。你做了什么，对方又做了什么？"));
+        panel.append(element("p", "如果你觉得安全、也愿意，可以从一件自己能掌握的小事做起。", "detail muted"));
+        content.append(panel);
+      }
+      showScreen("report", "report-title");
+    }
+
+    get("start-form").addEventListener("submit", event => {
+      event.preventDefault();
+      relationshipType = get("relationship").value;
+      currentPage = 0;
+      renderQuiz();
+    });
+
+    get("quiz-form").addEventListener("submit", event => {
+      event.preventDefault();
+      if (currentPage === safetyPage) {
+        renderReport();
+        return;
+      }
+      const from = currentPage * pageSize;
+      const missing = answers.slice(from, from + pageSize).indexOf(null);
+      if (missing !== -1) {
+        get("error").textContent = "请为第 " + (from + missing + 1) + " 题选择一项，也可以选「跳过」。";
+        get("error").hidden = false;
+        get("questions").children[missing].querySelector("input").focus();
+        return;
+      }
+      currentPage++;
+      renderQuiz();
+    });
+
+    get("previous").addEventListener("click", () => {
+      currentPage--;
+      renderQuiz();
+    });
+    get("review").addEventListener("click", renderQuiz);
+    get("restart").addEventListener("click", () => {
+      answers.fill(null);
+      get("start-form").reset();
+      get("questions").replaceChildren();
+      get("report-content").replaceChildren();
+      showScreen("landing", "title");
+    });
+  </script>
+</body>
+</html>

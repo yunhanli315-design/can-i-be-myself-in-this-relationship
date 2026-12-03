@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="选一位在意的人，看看你在这段关系里如何靠近、表达和被回应。45 题，完成后立即查看六维结果。">
+  <meta name="description" content="选一位在意的人，看看你在这段关系里如何靠近、表达和被回应。45 题，完成后查看关系标签、六维图和行动建议。">
+  <link rel="canonical" href="https://yunhanli315-design.github.io/can-i-be-myself-in-this-relationship/">
+  <meta property="og:url" content="https://yunhanli315-design.github.io/can-i-be-myself-in-this-relationship/">
   <meta property="og:title" content="这段关系里，我能做自己吗？">
   <meta property="og:description" content="适用于伴侣、闺蜜、好友和成年亲人的关系自我探索。">
   <title>这段关系里，我能做自己吗？</title>
@@ -74,14 +76,21 @@
     .choice span { display: grid; place-items: center; min-height: 2.75rem; border-radius: .55rem; border: 1px solid var(--line); background: #fbfaff; font-weight: 700; }
     .choice input:checked + span { color: #fff; background: var(--violet); border-color: var(--violet); }
     .choice input:focus-visible + span { outline: 3px solid #8063db; outline-offset: 2px; }
-    .skip { grid-column: 1 / -1; justify-self: end; }
-    .skip span, .choices.safety .choice span { padding-inline: .65rem; font-size: .9rem; }
+    .choices.safety .choice span { padding-inline: .8rem; font-size: .94rem; }
     .error { color: #93284e; margin-top: .6rem; font-weight: 700; }
     .notice { border-color: #edc9d7; background: var(--rose); color: var(--rose-ink); }
     .report-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: .8rem; margin-top: .9rem; }
     .report-card { padding: 1.1rem; }
     .score { color: var(--deep); font-weight: 700; }
-    .sample { background: var(--light); border-color: #d9c9fa; }
+    .profile { background: var(--light); border-color: #d9c9fa; }
+    .profile-label { display: inline-block; background: var(--deep); color: white; padding: .35rem .7rem; border-radius: .55rem; margin-bottom: .75rem; font-weight: 700; }
+    .radar { display: block; width: 100%; max-width: 32rem; height: auto; margin: .75rem auto; }
+    .answers { margin-top: .9rem; }
+    .answers summary { color: var(--deep); cursor: pointer; font-weight: 700; }
+    .answers ul, .steps { padding-inline-start: 1.5rem; margin: .65rem 0; }
+    .answers li, .steps li { padding-inline-start: .2rem; margin-bottom: .55rem; line-height: 1.65; }
+    .section-heading { margin-top: 1.5rem; }
+    .action-context { padding: .65rem .85rem; background: #f6f2ff; border-radius: .65rem; }
     .source { margin-top: 1.25rem; }
     .source a { display: inline-block; margin: .2rem .75rem .2rem 0; }
     [hidden] { display: none !important; }
@@ -108,7 +117,7 @@
           </select>
         </div>
         <div class="actions"><button class="button primary" type="submit">开始作答</button></div>
-        <p class="detail muted source">45 题 · 可跳过 · 答完即看结果<br>无需姓名或账号，答案仅在当前网页中计算。</p>
+        <p class="detail muted source">45 题 · 答完查看关系标签、六维图和行动建议<br>无需姓名或账号，答案仅在当前网页中计算。</p>
       </form>
     </section>
     <section id="quiz" hidden aria-labelledby="quiz-title">
@@ -199,41 +208,41 @@
 
     const dimensions = [
       {
-        key: "avoidance", from: 1, to: 8, minimum: 6, reverse: [3, 7],
-        name: "靠近时的防备",
+        key: "avoidance", from: 1, to: 8, reverse: [3, 7], lowerIsEasier: true,
+        name: "靠近时的防备", axis: "靠近自在",
         low: "你较少感到需要把自己收起来，倾诉或接受帮助可能比较自然。",
-        high: "即使想亲近，你也可能在真正开口或接受帮助的那一刻退开。",
-        step: "从一件低压力的事开始，只分享一小部分感受。留意对方怎样回应，以及你希望听到什么。"
+        middle: "你处在两端之间。可以对照自己在「分享感受」和「接过帮助」这两类题上的选择，它们可能带给你不同的压力。",
+        high: "即使想亲近，你也可能在真正开口或接受帮助的那一刻退开。你可以留意这种不自在出现在谁面前、什么话题上，以及对方当时怎么回应你。"
       }, {
-        key: "anxiety", from: 9, to: 16, minimum: 6, reverse: [12, 16],
-        name: "担心关系变远",
+        key: "anxiety", from: 9, to: 16, reverse: [12, 16], lowerIsEasier: true,
+        name: "担心关系变远", axis: "关系安心",
         low: "联系频率或相处节奏变化时，你通常仍能感到这段关系有一定的稳定性。",
-        high: "联系变少或语气变冷时，你容易开始担心自己在对方心里是否还重要。",
-        step: "回想一次不安，分别记下「发生了什么」「我想到什么」「我想确认什么」。"
+        middle: "你对关系变化的担心介于两端。对照语气、联系频率和小误会这几道题，可以看看哪些变化更容易引起不安。",
+        high: "联系变少或语气变冷时，你容易担心自己在对方心里是否还重要。回看具体经历时，可以同时留意自己的猜测与对方真实做过的事。"
       }, {
-        key: "expression", from: 17, to: 22, minimum: 5, reverse: [],
-        name: "说出自己的需要",
-        low: "你可能知道自己想要什么，但常在开口前先答应下来，或等对方发现你的感受。",
-        high: "你通常能把需要、不舒服和拒绝说出来，这给对方理解你的想法提供了机会。",
-        step: "想一句具体、可回应的话。例如「我今天想有人听我说十分钟，你现在方便吗？」"
+        key: "expression", from: 17, to: 22, reverse: [],
+        name: "说出自己的需要", axis: "需求表达",
+        low: "你可能知道自己想要什么，但常在开口前先答应下来，或等对方发现你的感受。可以留意自己在哪类话上最容易卡住，例如说出请求、不同意或需要暂停。",
+        middle: "可以区分哪些话比较容易开口，哪些话要到事后才想起来说。不同场景里的表达难度可以不同。",
+        high: "你通常能把自己的需要、不舒服或拒绝说出来。这份表达能力可以帮助你看清自己想要什么，以及对方如何接住你的话。"
       }, {
-        key: "response", from: 23, to: 28, minimum: 5, reverse: [],
-        name: "感受到的回应",
-        low: "开口之后，你仍然常觉得没被理解，或者你的感受没有得到认真对待。",
-        high: "你常感到对方愿意听你说，也会认真对待你的感受。",
-        step: "回想最近一次求助，写下你希望得到什么、对方实际怎样回应，以及还有谁能给你类似的支持。"
+        key: "response", from: 23, to: 28, reverse: [],
+        name: "感受到的回应", axis: "被理解",
+        low: "开口后，你还是常觉得没被理解，或者感受没有得到认真对待。可以回想具体回应，例如对方是暂时做不到并说清楚了，还是打断、贬低或敷衍了你。",
+        middle: "试着对照自己分享开心、烦恼和求助时的感受。同一个人可能擅长给实际帮助，也可能在倾听情绪时让你感觉落空。",
+        high: "你常感到对方愿意听你说，也会认真对待你的感受。想想哪些具体做法让你感到被理解，这些经验可以成为以后表达需要时的参考。"
       }, {
-        key: "boundaries", from: 29, to: 34, minimum: 5, reverse: [],
-        name: "边界与空间",
-        low: "拒绝、保留隐私或自己做决定，有时会让你感到有压力。",
-        high: "你通常能感到自己的选择被尊重，包括拒绝、保留隐私或安排自己的时间。",
-        step: "回想一次拒绝。你说了什么，对方做了什么？如果担心再次拒绝的后果，可以先和可信任的人聊。"
+        key: "boundaries", from: 29, to: 34, reverse: [],
+        name: "边界与空间", axis: "边界受尊重",
+        low: "拒绝、保留隐私或自己做决定时，你可能要面对持续的压力。值得回看对方在你表达决定之后做了什么，以及你的决定最终能否落实。",
+        middle: "不同边界可以有不同体验。比如，安排自己的时间可能容易，拒绝临时请求或保留某些隐私可能更费力。",
+        high: "你通常能感到自己的选择被尊重。对照具体题目，你可以看见哪些相处方式给了你做决定、保留隐私和安排时间的空间。"
       }, {
-        key: "repair", from: 35, to: 40, minimum: 5, reverse: [],
-        name: "分歧后的修复",
-        low: "你们也许恢复了日常联络，但有些分歧还是很难谈清楚，或谈完之后少有实际变化。",
-        high: "你们有过把分歧重新谈开、理解彼此感受并尝试调整做法的经验。",
-        step: "在双方愿意谈时，只选一件具体的事，商量一个能观察到的动作。例如「如果先暂停，就说好什么时候再谈」。"
+        key: "repair", from: 35, to: 40, reverse: [],
+        name: "分歧后的修复", axis: "分歧能修复",
+        low: "有些分歧可能难以重提，也可能聊过之后还是重复发生。看看过程卡在哪一步，例如谈话接不上、受伤的感受没被承认，或约好的改变没发生。",
+        middle: "可以分别回想你们是否能重新谈、是否有具体的承认，以及后来有没有实际变化。这三个环节可能进展不同。",
+        high: "你们有过把分歧重新谈开、理解彼此感受并尝试调整做法的经验。记住一次谈完以后实际发生改变的小事，有助于下次接着用。"
       }
     ];
 
@@ -247,10 +256,9 @@
     const safetyHelp = "https://womenshealth.gov/relationships-and-safety/get-help/how-help-friend";
     const scale = ["非常不同意", "不同意", "有点不同意", "既不同意也不反对", "有点同意", "同意", "非常同意"];
     const mainOptions = scale.map((label, index) => ({ value: index + 1, label, display: index + 1 }));
-    mainOptions.push({ value: "skip", label: "跳过", display: "跳过" });
     const safetyOptions = [
       { value: "yes", label: "有过" }, { value: "no", label: "没有" },
-      { value: "unsure", label: "不确定" }, { value: "skip", label: "跳过" }
+      { value: "unsure", label: "不确定" }
     ];
 
     const pageSize = 5;
@@ -261,15 +269,14 @@
     let relationshipType = "";
 
     function scoreDimension(dimension, responses) {
-      const scores = [];
+      const items = [];
       for (let number = dimension.from; number <= dimension.to; number++) {
         const value = responses[number - 1];
-        if (Number.isInteger(value) && value >= 1 && value <= 7) {
-          scores.push(dimension.reverse.includes(number) ? 8 - value : value);
-        }
+        const score = dimension.reverse.includes(number) ? 8 - value : value;
+        items.push({ number, value, ease: dimension.lowerIsEasier ? 8 - score : score });
       }
-      if (scores.length < dimension.minimum) return null;
-      return scores.reduce((total, value) => total + value, 0) / scores.length;
+      const ease = items.reduce((total, item) => total + item.ease, 0) / items.length;
+      return { ...dimension, items, ease, score: dimension.lowerIsEasier ? 8 - ease : ease };
     }
 
     function scoreBand(score) {
@@ -314,7 +321,7 @@
       const choices = element("div", "", safety ? "choices safety" : "choices");
 
       options.forEach(option => {
-        const label = element("label", "", option.value === "skip" && !safety ? "choice skip" : "choice");
+        const label = element("label", "", "choice");
         const input = element("input");
         input.type = "radio";
         input.name = "q" + number;
@@ -342,8 +349,8 @@
       get("quiz-title").textContent = safety ? "过去三个月里发生过的事" : "回想你们平时的相处";
       get("quiz-context").textContent = "这次回看的是「" + relationshipType + "」关系。";
       get("quiz-key").textContent = safety
-        ? "这部分涉及威胁、控制或身体边界，可以跳过任何一题，也可以跳过整组。"
-        : scale.map((label, index) => (index + 1) + " " + label).join(" · ") + "。没遇过、想不起来或不想回答，可以选「跳过」。";
+        ? "这部分涉及威胁、控制或身体边界。请按过去三个月的实际经历选择，如果无法判断，可以选「不确定」。"
+        : scale.map((label, index) => (index + 1) + " " + label).join(" · ") + "。如果相应场景没有出现，请按你目前对这段关系的体验，选最接近的一项。";
       get("questions").replaceChildren(...questions.slice(from, to).map((_, index) => makeQuestion(from + index, options, safety)));
       get("error").hidden = true;
       get("previous").hidden = currentPage === 0;
@@ -359,7 +366,8 @@
         panel.append(
           element("h2", "先照顾自己的安全和空间"),
           element("p", "你提到过" + reported.join("、") + "。"),
-          element("p", "如果你担心自己的安全，可以先找一位自己信任、能安全联系的人，或者了解当地的反暴力支持服务。如果危险正在发生，优先去能安全到达的地方，并联系当地紧急服务。")
+          element("p", "如果危险正在发生，优先去能安全到达的地方，并联系当地紧急服务。能安全联系到他人时，可以先只说一件具体的事，再提出一个你需要的帮助。"),
+          element("p", "例如「对方在我拒绝后一直施压。我现在想找个人陪我说一会儿，你方便吗？」如果你担心设备或位置被查看，等到了你觉得安全的地方，再通过安全的渠道联系。")
         );
       }
       if (unsure.length) {
@@ -370,6 +378,10 @@
           details.append(element("p", questions[mainQuestionCount + index]));
         });
         panel.append(details);
+        if (!reported.length) {
+          panel.prepend(element("h2", "先弄清楚那次让你犹豫的经历"));
+          panel.append(element("p", "回想其中一件事，看看你当时是否能自由拒绝或离开、拒绝后发生了什么。如果担心再遇到类似情况，可以先和可信任的人聊聊。"));
+        }
       }
       const link = element("a", "查看寻求支持的指引（英文）");
       link.href = safetyHelp;
@@ -379,62 +391,240 @@
       content.append(panel);
     }
 
+    function relationshipProfile(scored) {
+      const [avoidance, anxiety] = scored;
+      if (avoidance.score >= 5 && anxiety.score >= 5) {
+        return ["想靠近，也会退开", "联系一变，你容易担心关系变远。真的要开口倾诉或接受帮助时，你也容易退开。可以回想这两种反应是否在同一次互动里先后出现。"];
+      }
+      if (anxiety.score >= 5) {
+        return ["在意关系会不会变远", "比起开口靠近时的不自在，这次答卷更突出的是对关系变化的担心。可以先看看，最容易引起不安的是联系少了、语气变了，还是小误会一直没说开。"];
+      }
+      if (avoidance.score >= 5) {
+        return ["靠近时更习惯收起来", "这次答卷更突出的是在分享感受或接受帮助时的防备。可以留意自己最常在哪一步退开，以及对方过去如何回应过你的表达。"];
+      }
+      if (avoidance.score <= 3 && anxiety.score <= 3) {
+        return ["靠近比较自在，心里也比较踏实", "在这段关系里，你较少因为联系变化担心彼此疏远，也比较能开口或接受帮助。表达、被回应、边界和修复的得分会补充说明这种体验在哪些场景里成立。"];
+      }
+      return ["自在和顾虑都有", "靠近和安心这两方面的回答介于两端，具体题目会比单个分数更有信息。对照几次相处，可以看出哪些事你愿意开口，哪些变化容易让你犹豫。"];
+    }
+
+    function appendProfile(content, scored) {
+      const [label, explanation] = relationshipProfile(scored);
+      const panel = element("section", "", "panel profile");
+      panel.append(
+        element("h2", "这段关系里的相处标签"),
+        element("p", label, "profile-label"),
+        element("p", explanation)
+      );
+      const concerns = scored.slice(2).filter(dimension => dimension.ease <= 3);
+      if (concerns.length) {
+        panel.append(element("p", "互动中值得留意的地方有「" + concerns.map(dimension => dimension.name).join("」「") + "」。"));
+      }
+      panel.append(element("p", "标签根据这一次对这段关系的回答生成。", "detail muted"));
+      content.append(panel);
+    }
+
+    function appendRadar(content, scored) {
+      const panel = element("section", "", "panel");
+      const chart = element("canvas", "", "radar");
+      chart.width = 720;
+      chart.height = 564;
+      chart.setAttribute("role", "img");
+      chart.setAttribute("aria-label", "六维雷达图。" + scored.map(dimension =>
+        dimension.axis + " " + numberFormat.format(dimension.ease) + " 分"
+      ).join("，"));
+      chart.textContent = "六维分数可查看下方逐项解读。";
+      panel.append(
+        element("h2", "六维相处图"),
+        element("p", "每条轴为 1–7 分，越靠外表示这方面越自在、安心或受到支持。靠近自在和关系安心由题组分数反向换算。", "detail muted"),
+        chart
+      );
+      content.append(panel);
+      const context = chart.getContext("2d");
+      if (!context) {
+        chart.replaceWith(element("p", chart.getAttribute("aria-label"), "score"));
+        return;
+      }
+
+      context.scale(2, 2);
+      const center = { x: 180, y: 143 };
+      const point = (index, radius) => {
+        const angle = index * Math.PI / 3 - Math.PI / 2;
+        return { x: center.x + radius * Math.cos(angle), y: center.y + radius * Math.sin(angle) };
+      };
+      function polygon(points) {
+        context.beginPath();
+        context.moveTo(points[0].x, points[0].y);
+        points.slice(1).forEach(({ x, y }) => context.lineTo(x, y));
+        context.closePath();
+      }
+      context.strokeStyle = "#cfc5e6";
+      [27, 54, 81].forEach(radius => {
+        polygon(scored.map((_, index) => point(index, radius)));
+        context.stroke();
+      });
+      scored.forEach((_, index) => {
+        const edge = point(index, 81);
+        context.beginPath();
+        context.moveTo(center.x, center.y);
+        context.lineTo(edge.x, edge.y);
+        context.stroke();
+      });
+      const points = scored.map((dimension, index) => point(index, 81 * (dimension.ease - 1) / 6));
+      polygon(points);
+      context.fillStyle = "#7752bd45";
+      context.fill();
+      context.strokeStyle = "#543aa2";
+      context.lineWidth = 2;
+      context.stroke();
+      context.fillStyle = "#543aa2";
+      points.forEach(({ x, y }) => {
+        context.beginPath();
+        context.arc(x, y, 3.5, 0, 2 * Math.PI);
+        context.fill();
+      });
+      context.textAlign = "center";
+      context.fillStyle = "#382478";
+      scored.forEach((dimension, index) => {
+        const label = point(index, 119);
+        context.font = "600 13px system-ui, sans-serif";
+        context.fillText(dimension.axis, label.x, label.y - 3);
+        context.font = "600 12px system-ui, sans-serif";
+        context.fillText(numberFormat.format(dimension.ease), label.x, label.y + 13);
+      });
+    }
+
+    function answerText(item) {
+      return "「" + questions[item.number - 1] + "」你选了「" + scale[item.value - 1] + "」。";
+    }
+
+    function orderItems(dimension) {
+      return [...dimension.items].sort((left, right) => left.ease - right.ease);
+    }
+
     function cardForDimension(dimension) {
       const card = element("article", "", "report-card");
       card.append(element("h3", dimension.name));
-      if (dimension.score === null) {
-        card.append(element("p", "这部分暂时没有足够信息。", "muted"));
-        return card;
-      }
       const band = scoreBand(dimension.score);
       const caption = { low: "整体不太符合", middle: "介于两端", high: "整体比较符合" };
-      const description = dimension[band] ?? "可以想一想，哪些场景让你觉得符合，哪些让你有不同感受。";
+      const details = element("details", "", "answers");
+      const list = element("ul");
+      dimension.items.forEach(item => list.append(element("li", answerText(item))));
+      details.append(element("summary", "回看这组题的选择"), list);
       card.append(
-        element("p", numberFormat.format(dimension.score) + " / 7 · " + caption[band], "score"),
-        element("p", description)
+        element("p", "图上「" + dimension.axis + "」" + numberFormat.format(dimension.ease) + " / 7", "score"),
+        element("p", "原题组均分 " + numberFormat.format(dimension.score) + " / 7 · " + caption[band], "detail muted"),
+        element("p", dimension[band]),
+        details
       );
       return card;
+    }
+
+    const practices = {
+      avoidance: {
+        title: "把靠近缩小成一个自己能决定的动作",
+        first: number => [3, 6, 8].includes(number)
+          ? "这周挑一件低压力的小事，试着提出一个范围很小的请求，例如「你方便帮我看一眼这件事吗？」也可以只接受对方已经提出的一点帮忙。"
+          : "这周挑一个比较自在的时刻，只分享一小部分感受。例如「我今天有点累，想跟你说一小会儿」。",
+        observe: "说完留意自己哪里开始不自在，以及对方是否让你按自己的速度聊。仍想退开时，可以说「我想先聊到这儿」。"
+      },
+      anxiety: {
+        title: "先把发生的事和自己的猜测写开",
+        first: number => [9, 10, 12, 16].includes(number)
+          ? "下次感到联系或语气变了，花两分钟写三行。例如「这周少聊了两次」「我担心对方不想联系了」「我想知道我们什么时候方便聊」。"
+          : "想起最近一次担心这段关系的时刻，写下当时发生的事、你担心它意味着什么，以及一个可以核对的问题。例如「上次那件事后来你怎么想？」",
+        observe: "如果需要确认，可以只问那个具体问题。观察对方给出的信息，以及之后有没有按约定行动。"
+      },
+      expression: {
+        title: "先写一句自己说得出口的话",
+        first: number => {
+          if (number === 18) return "下次被请求而还没想好时，可以先说「我想一下，今晚答复你」。给自己一点时间，判断这个请求是否真的想答应。";
+          if (number === 22) return "提前准备一句暂停用语，例如「我想先缓十分钟，等一下再谈」。在一次压力较小的谈话中试用。";
+          if ([19, 21].includes(number)) return "先在心里补完一句「我在指的是刚才那件事，我想说的是……」。如果时机合适，只说这件事和你想让对方听懂的一点。";
+          return "把请求缩到十分钟，例如「你现在方便听我说十分钟吗？」如果你特别需要某一种回应，也可以加上「我现在主要想有人听一下」。";
+        },
+        observe: "留意你有没有表达自己的选择，以及对方是否让你说完。面对面太难时，可以先写给自己，再决定用哪种方式说。"
+      },
+      response: {
+        title: "先看哪种支持找谁更有效",
+        first: number => number === 28
+          ? "想起上一次分享好消息的场景，写下你期待的回应、实际听到的话，以及还有谁愿意和你一起高兴。下一次有好消息，可以选择先告诉那个人。"
+          : "花五分钟回想上一次开口。写下「我想被听见还是想一起想办法」「对方实际说了什么」「还有谁以前给过我这种支持」。",
+        observe: "下次需要帮助时，先找曾经给过你这种回应的人。若你愿意再和问卷里这位聊，可以用一个低压力的请求，观察是否听得完、问得清楚，或坦白说明当下做不到。"
+      },
+      boundaries: {
+        title: "先看一次边界是怎么被对待的",
+        first: number => {
+          const situation = {
+            29: "你拒绝一个请求", 30: "你想自己安排空闲时间", 31: "你想保留一点隐私",
+            32: "你和其他朋友或家人来往", 33: "你想自己做决定", 34: "你改变主意"
+          };
+          return "回想一次" + situation[number] + "的经历。记下你表达了什么、对方随后做了什么，以及你的选择最后有没有落实。";
+        },
+        observe: "如果你担心类似情形再发生，可以先和可信任的人聊，想好能获得什么支持。只有在你觉得安全时，才尝试表达一个低风险偏好，并观察对方能否接受。"
+      },
+      repair: {
+        title: "把下一次谈话缩到一件事",
+        first: number => {
+          if ([35, 36].includes(number)) return "双方愿意谈时，先定一个回来接话的时间。例如「我们先停一停，晚上八点方便聊十分钟吗？」";
+          if (number === 40) return "选一个已经谈过的分歧，把约定改成一句可观察的动作。例如「下次临时改计划时，先发一条消息」。";
+          return "在双方愿意谈、你也觉得安全时，从一件具体的事讲起。例如「上次说到一半就停了，我还想把那句话说完」。如果你认出了自己哪句话伤到对方，可以只承认具体那一句。";
+        },
+        observe: "下次看约定是否有实际动作。接上谈话、具体承认伤害或改变一种做法，都比单凭谈话后的气氛更容易观察。"
+      }
+    };
+
+    function appendAction(content, scored) {
+      const byDifficulty = [...scored].sort((left, right) => left.ease - right.ease);
+      const relationshipConcern = byDifficulty.find(dimension =>
+        (dimension.key === "boundaries" || dimension.key === "response") && dimension.ease <= 3
+      );
+      const focus = relationshipConcern ?? byDifficulty[0];
+      const strength = [...byDifficulty].reverse().find(dimension => dimension.ease >= 5 && dimension.key !== focus.key);
+      const panel = element("section", "", "panel");
+      panel.append(element("h2", "下一步从一件小事开始"));
+
+      if (focus.ease >= 5) {
+        panel.append(element("p", "这次六个方面整体都比较顺手。这周留意一次既亲近又自在的互动，记下你怎么开口、对方怎么接话，以及哪一点值得下次继续用。"));
+      } else {
+        const clue = orderItems(focus)[0];
+        const practice = practices[focus.key];
+        if (relationshipConcern) {
+          panel.append(element("p", "先看互动里较费力的「" + focus.name + "」。这能帮你决定眼下适合找谁支持，或者先观察什么。"));
+        }
+        panel.append(element("h3", practice.title), element("p", answerText(clue), "detail muted"));
+        const steps = element("ol", "", "steps");
+        steps.append(element("li", practice.first(clue.number)));
+        const response = scored.find(dimension => dimension.key === "response");
+        const boundaries = scored.find(dimension => dimension.key === "boundaries");
+        if (!relationshipConcern && focus.lowerIsEasier && (response.ease < 5 || boundaries.ease < 5)) {
+          steps.append(element("li", "如果你对这位对象的回应或边界还不太有把握，先把这一步用在独处记录或和一位更可信任的人练习。等你觉得合适，再决定要不要和这位对象谈。"));
+        } else {
+          steps.append(element("li", practice.observe));
+        }
+        panel.append(steps);
+      }
+      if (strength) {
+        panel.append(element("p", "可以用上的经验｜" + strength[scoreBand(strength.score)], "action-context"));
+      }
+      content.append(panel);
     }
 
     function renderReport() {
       const reported = getSafetyTopics(answers, "yes");
       const unsure = getSafetyTopics(answers, "unsure");
-      const scored = dimensions.map(dimension => ({ ...dimension, score: scoreDimension(dimension, answers) }));
+      const scored = dimensions.map(dimension => scoreDimension(dimension, answers));
       const content = get("report-content");
       content.replaceChildren();
       get("report-context").textContent = "你选择了「" + relationshipType + "」。以下是你对过去三个月相处的回看。";
       appendSafetyPanel(content, reported, unsure);
-
-      const available = scored.filter(dimension => dimension.score !== null);
-      const strengths = available.filter(dimension => {
-        return dimension.from <= 16 ? scoreBand(dimension.score) === "low" : scoreBand(dimension.score) === "high";
-      });
-      const strength = strengths.find(dimension => dimension.from > 16) ?? strengths[0];
-      if (strength) {
-        const band = scoreBand(strength.score);
-        const panel = element("section", "", "panel");
-        panel.append(element("h2", "你已经体验到的支持"), element("p", strength[band]));
-        content.append(panel);
-      }
-
+      appendProfile(content, scored);
+      appendRadar(content, scored);
+      if (!reported.length && !unsure.length) appendAction(content, scored);
+      content.append(element("h2", "逐项解读", "section-heading"));
       const scores = element("div", "", "report-grid");
       scores.append(...scored.map(cardForDimension));
       content.append(scores);
-
-      if (!reported.length && !unsure.length && available.length) {
-        const explore = available.filter(dimension => {
-          return dimension.from <= 16 ? scoreBand(dimension.score) === "high" : scoreBand(dimension.score) === "low";
-        });
-        const focus = explore.find(dimension => dimension.key === "response" || dimension.key === "boundaries")
-          ?? explore[0] ?? available.find(dimension => scoreBand(dimension.score) === "middle");
-        const panel = element("section", "", "panel sample");
-        panel.append(element("h2", "接下来可以看一件小事"));
-        panel.append(element("p", focus
-          ? focus.step
-          : "想想过去三个月有没有一次相处让你觉得既亲近又自在。你做了什么，对方又做了什么？"));
-        panel.append(element("p", "如果你觉得安全、也愿意，可以从一件自己能掌握的小事做起。", "detail muted"));
-        content.append(panel);
-      }
       showScreen("report", "report-title");
     }
 
@@ -447,16 +637,16 @@
 
     get("quiz-form").addEventListener("submit", event => {
       event.preventDefault();
-      if (currentPage === safetyPage) {
-        renderReport();
-        return;
-      }
       const from = currentPage * pageSize;
       const missing = answers.slice(from, from + pageSize).indexOf(null);
       if (missing !== -1) {
-        get("error").textContent = "请为第 " + (from + missing + 1) + " 题选择一项，也可以选「跳过」。";
+        get("error").textContent = "请为第 " + (from + missing + 1) + " 题选择一项。";
         get("error").hidden = false;
         get("questions").children[missing].querySelector("input").focus();
+        return;
+      }
+      if (currentPage === safetyPage) {
+        renderReport();
         return;
       }
       currentPage++;
